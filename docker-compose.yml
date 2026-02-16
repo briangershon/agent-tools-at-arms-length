@@ -1,0 +1,16 @@
+name: agent-tools-at-arms-length
+
+services:
+  agent:
+    build: ./agent-container
+    stdin_open: true
+    tty: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - agent-home:/home/agent
+
+volumes:
+  agent-home:

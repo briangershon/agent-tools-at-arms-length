@@ -4,7 +4,7 @@ Keep your agent safe from untrusted tools and prevent credential leaks.
 
 ## About
 
-Run Claude Code, Codex and other agents in a minimal container to avoid security leaks that can happen when installing untrusted applications and sharing credentials in the same container as the agent.
+Run Claude Code or another agent in a minimal container to avoid security leaks that can happen when installing untrusted applications and sharing credentials in the same container as the agent.
 
 - Avoid exposing your host system or credentials to the agent.
 - Rely on safe tools provided by the coding agent.
@@ -18,11 +18,11 @@ What about untrusted third-party tools and credentials?
 
 Run this like you would any other CLI-based agent:
 
-- `cd` to your project folder
-- launch the agent in a container
-- login to your agent
+- in terminal, run `docker compose up --build`
+- in terminal, connect to container via `docker compose exec agent /bin/bash`
+- launch `claude` in the `agent` container and login
 
-Load up your agent with skills.
+Load up your agent with skills and plugins.
 
 ## Goals
 
