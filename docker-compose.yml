@@ -2,7 +2,9 @@ name: agent-tools-at-arms-length
 
 services:
   agent:
-    build: ./agent-container
+    build:
+      context: .
+      dockerfile: dockerfile-agent
     stdin_open: true
     tty: true
     tmpfs:
