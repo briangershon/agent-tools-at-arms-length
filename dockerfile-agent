@@ -9,20 +9,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     tini \
     vim \
+    git \
+    bubblewrap \
+    socat \
   && rm -rf /var/lib/apt/lists/*
 
 # Create unprivileged user
 RUN useradd -m -s /bin/bash agent
 
 USER agent
-WORKDIR /home/agent
 
 # Install Claude Code as agent user
 RUN curl -fsSL https://claude.ai/install.sh | bash
 ENV PATH="/home/agent/.local/bin:${PATH}"
 
-# Bring in skills
-# RUN mkdir -p /home/agent/.claude/skills
-# COPY --chown=agent:agent skills /home/agent/.claude/skills
+WORKDIR /workspace
 
 CMD ["tini", "--", "/bin/bash"]

@@ -13,6 +13,7 @@ services:
       - no-new-privileges:true
     volumes:
       - agent-home:/home/agent
+      - ./workspace:/workspace
 
 volumes:
   agent-home:

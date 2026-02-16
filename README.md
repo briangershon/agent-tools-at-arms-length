@@ -20,7 +20,7 @@ Run this like you would any other CLI-based agent:
 
 - in terminal, run `docker compose up --build`
 - in terminal, connect to container via `docker compose exec agent /bin/bash`
-- launch `claude` in the `agent` container and login
+- launch `claude` in the default `/workspace` folder and then login
 
 Load up your agent with skills and plugins.
 
