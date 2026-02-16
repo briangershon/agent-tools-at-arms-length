@@ -1,0 +1,19 @@
+name: agent-tools-at-arms-length
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: dockerfile-agent
+    stdin_open: true
+    tty: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - agent-home:/home/agent
+      - ./workspace:/workspace
+
+volumes:
+  agent-home:
