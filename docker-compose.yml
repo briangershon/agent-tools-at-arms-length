@@ -14,6 +14,30 @@ services:
     volumes:
       - agent-home:/home/agent
       - ./workspace:/workspace
+    networks:
+      - agent-network
+
+  openai-image-gen:
+    image: ghcr.io/briangershon/openai-image-gen:latest
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    secrets:
+      - openai_api_key
+    volumes:
+      - ./workspace/generated-images:/app/images:rw
+    networks:
+      - agent-network
+    # Port NOT exposed to host - only internal access
 
 volumes:
   agent-home:
+
+networks:
+  agent-network:
+    driver: bridge
+
+secrets:
+  openai_api_key:
+    file: ./secrets/openai_api_key.txt
