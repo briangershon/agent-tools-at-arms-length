@@ -28,6 +28,10 @@ Load up your agent with skills and plugins.
 
 This project includes an example service that demonstrates the gateway pattern for safely integrating third-party tools.
 
+The source of the OpenAI Image Generation Service is available at:
+
+<https://github.com/briangershon/openai-image-gen>
+
 ### Adding the Service
 
 The `openai-image-gen` service is defined in `docker-compose.yml`:
@@ -49,6 +53,7 @@ openai-image-gen:
 ```
 
 Key features:
+
 - Runs on internal `agent-network` (not exposed to host)
 - API credentials managed via Docker secrets
 - Generated images stored in shared workspace
@@ -57,12 +62,14 @@ Key features:
 ### Setup
 
 1. Create the secrets directory and add your OpenAI API key:
+
 ```bash
 mkdir -p secrets
 echo "your-openai-api-key-here" > secrets/openai_api_key.txt
 ```
 
 2. Start the services:
+
 ```bash
 docker compose up --build
 ```
