@@ -12,6 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     bubblewrap \
     socat \
+    jq \
   && rm -rf /var/lib/apt/lists/*
 
 # Create unprivileged user
